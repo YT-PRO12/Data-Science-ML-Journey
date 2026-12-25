@@ -23,7 +23,7 @@ class ThresholdSelectionTests(unittest.TestCase):
     def test_precision_floor_can_make_the_validation_policy_infeasible(self):
         with self.assertRaisesRegex(ValueError, "No validation threshold"):
             select_threshold(
-                [0, 0, 0, 1, 1],
+                [0, 0, 1, 1],
                 [0.9, 0.8, 0.7, 0.1],
                 min_recall=1.0,
                 min_precision=0.75,
