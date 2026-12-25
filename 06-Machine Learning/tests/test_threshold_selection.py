@@ -24,9 +24,9 @@ class ThresholdSelectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No validation threshold"):
             select_threshold(
                 [0, 0, 0, 1, 1],
-                [0.1, 0.2, 0.35, 0.6, 0.9],
+                [0.9, 0.8, 0.7, 0.1],
                 min_recall=1.0,
-                min_precision=1.01,
+                min_precision=0.75,
             )
 
     def test_fixed_threshold_reports_confusion_matrix_and_specificity(self):
