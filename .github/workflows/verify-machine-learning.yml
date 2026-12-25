@@ -1,0 +1,24 @@
+name: Verify machine-learning exercises
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  machine-learning:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned numerical and ML test dependencies
+        run: |
+          python -m pip install 'numpy>=1.26,<3' 'scikit-learn>=1.6,<2'
+      - name: Run offline ML regression tests
+        run: python -m unittest discover -s "06-Machine Learning/tests" -p 'test_*.py' -v
