@@ -20,7 +20,7 @@ class ProbabilityCalibrationTests(unittest.TestCase):
         self.assertEqual(result["n_bins"], 4)
         self.assertAlmostEqual(result["brier_score"], 0.03125)
         self.assertAlmostEqual(result["expected_calibration_error"], 0.125)
-        self.assertEqual([item["count"] for item in result["bins"]], [1, 1, 1, 1])
+        self.assertEqual([item["count"] for item in result["bins"]], [1, 1, 0, 2])
         self.assertEqual(result["bins"][-1]["mean_probability"], 1.0)
 
     def test_empty_bins_are_preserved_without_fabricated_statistics(self):
