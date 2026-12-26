@@ -94,4 +94,4 @@ workflow — from preparing data to training, evaluating, and comparing models.
 
 ## Probability calibration
 
-Evaluate confidence separately from classification accuracy with the [calibration diagnostics](../../docs/PROBABILITY_CALIBRATION.md). The helper reports Brier score, equal-width expected calibration error (ECE), and reliability-bin statistics on held-out predictions; it does not fit or tune the model.
+Evaluate confidence separately from classification accuracy with the [calibration diagnostics](../docs/PROBABILITY_CALIBRATION.md). The helper reports Brier score, equal-width expected calibration error (ECE), and reliability-bin statistics on held-out predictions; it does not fit or tune the model.
